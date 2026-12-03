@@ -54,8 +54,12 @@
     background: #fcfcfc;
 }
 
-.qr_center img {
+.qr_center img,
+.qr_center svg,
+svg.qr_center {
     margin: 0 auto;
+    max-width: 100%;
+    height: auto;
 }
 .min-h-screen{min-height:100vh}
 .bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity))}

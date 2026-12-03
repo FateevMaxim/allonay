@@ -59,8 +59,8 @@
                 </button>
             </div>
             <!-- Modal body -->
-            <div class="p-6 space-y-6 justify-content-center">
-                <div id="qrcode_inventory" class="qr_center"></div>
+            <div class="p-6 space-y-6 flex justify-center">
+                <svg id="qrcode_inventory" class="qr_center mx-auto max-w-full"></svg>
             </div>
 
         </div>
@@ -81,8 +81,8 @@
                 </button>
             </div>
             <!-- Modal body -->
-            <div class="p-6 space-y-6 justify-content-center">
-                <div id="qrcode_clear" class="qr_center"></div>
+            <div class="p-6 space-y-6 flex justify-center">
+                <svg id="qrcode_clear" class="qr_center mx-auto max-w-full"></svg>
             </div>
 
         </div>
@@ -103,8 +103,8 @@
                 </button>
             </div>
             <!-- Modal body -->
-            <div class="p-6 space-y-6 justify-content-center">
-                <div id="qrcode_realtime" class="qr_center"></div>
+            <div class="p-6 space-y-6 flex justify-center">
+                <svg id="qrcode_realtime" class="qr_center mx-auto max-w-full"></svg>
             </div>
 
         </div>
@@ -112,42 +112,31 @@
 </div>
 
 
-<script src="{{ asset('js/qrcode.js') }}"></script>
+<script src="{{ asset('js/JsBarcode.code128.min.js') }}"></script>
 <script>
-    var upload_data = document.getElementById("qrcode");
-    if(upload_data){
-        var qrcode = new QRCode("qrcode", {
-            text: "{{$qr->upload_data}}",
-            width: 170,
-            height: 170,
-            colorDark : "#000000",
-            colorLight : "#ffffff",
-            correctLevel : QRCode.CorrectLevel.H
-        });
-    }
+    (function () {
+        var barcodeOptions = {
+            format: "CODE128",
+            width: 2,
+            height: 85,
+            margin: 12,
+            background: "#ffffff",
+            lineColor: "#000000",
+            displayValue: false
+        };
 
-    var qrcode = new QRCode("qrcode_clear", {
-        text: "{{$qr->clear_data}}",
-        width: 170,
-        height: 170,
-        colorDark : "#000000",
-        colorLight : "#ffffff",
-        correctLevel : QRCode.CorrectLevel.H
-    });
-    var qrcode = new QRCode("qrcode_inventory", {
-        text: "{{$qr->inventory_mode}}",
-        width: 170,
-        height: 170,
-        colorDark : "#000000",
-        colorLight : "#ffffff",
-        correctLevel : QRCode.CorrectLevel.H
-    });
-    var qrcode = new QRCode("qrcode_realtime", {
-        text: "{{$qr->real_time_mode}}",
-        width: 170,
-        height: 170,
-        colorDark : "#000000",
-        colorLight : "#ffffff",
-        correctLevel : QRCode.CorrectLevel.H
-    });
+        var codes = [
+            { id: "qrcode", value: @json($qr?->upload_data) },
+            { id: "qrcode_clear", value: @json($qr?->clear_data) },
+            { id: "qrcode_inventory", value: @json($qr?->inventory_mode) },
+            { id: "qrcode_realtime", value: @json($qr?->real_time_mode) }
+        ];
+
+        codes.forEach(function (item) {
+            var el = document.getElementById(item.id);
+            if (el && item.value) {
+                JsBarcode(el, String(item.value), barcodeOptions);
+            }
+        });
+    })();
 </script>

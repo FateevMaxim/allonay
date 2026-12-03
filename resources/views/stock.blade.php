@@ -30,9 +30,9 @@
 
                 </div>
                 <div class="grid grid-cols-1 p-4 min_height round_border relative">
-                    <div class="grid mx-auto">
-                        <div id="qrcode"></div>
-                        <b class="mx-auto" style="margin-top: -45px;">上传数据</b>
+                    <div class="flex flex-col items-center mx-auto w-full">
+                        <svg id="qrcode" class="mx-auto max-w-full"></svg>
+                        <b class="mx-auto mt-2">上传数据</b>
                     </div>
                     <div id="track">
                         <span>扫描数量</span>
